@@ -1,0 +1,24 @@
+export type Status = 'todo' | 'in_progress' | 'done';
+export type Priority = 'low' | 'medium' | 'high';
+export type Role = 'admin' | 'member' | 'child';
+export type Reminder = 'none' | 'at_due' | '15m' | '1h' | '1d';
+export type User = { id: string; name: string; email: string | null; phone?: string | null; role: Role; avatar_color: string };
+export type Recurrence = { freq: 'daily' | 'weekly' | 'monthly' | 'custom'; interval?: number; weekdays?: number[]; rotate_assignee_ids?: string[] } | null;
+export type Task = {
+  id: string;
+  title: string;
+  description: string;
+  status: Status;
+  priority: Priority;
+  due_at: string | null;
+  has_time: boolean;
+  assignee: Pick<User, 'id' | 'name' | 'avatar_color'> | null;
+  creator_id: string;
+  recurrence_rule: Recurrence;
+  reminder?: Reminder;
+  series_id?: string;
+  is_overdue: boolean;
+  comment_count: number;
+};
+export type TaskInput = Pick<Task, 'title' | 'description' | 'priority' | 'due_at' | 'has_time' | 'recurrence_rule' | 'reminder'> & { assignee_id: string | null };
+export type Notice = { id: string; title: string; body: string; read: boolean; created_at: string };
